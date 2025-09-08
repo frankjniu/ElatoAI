@@ -11,3 +11,11 @@ For a physical button, leave `TOUCH_MODE` commented out in `src/Config.h`.
 Choose exactly one deployment mode there. Cached registration tokens are scoped
 to the selected backend; switching backends refreshes registration while keeping
 saved Wi-Fi settings.
+
+## WS2812 status LED (NeoPixel)
+
+For boards with an onboard WS2812 instead of a discrete RGB LED, such as the
+Freenove ESP32-S3, use `pio run -e esp32-s3-ws2812 -t upload`. The LED is
+expected on GPIO48; change `WS2812_PIN` in `platformio.ini` for other boards.
+Colors match the RGB LED, except that processing is a breathing amber and Soft
+AP mode is a breathing magenta.

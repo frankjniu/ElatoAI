@@ -1,5 +1,8 @@
 #include "LEDHandler.h"
 
+// Discrete RGB LED driver (default). WS2812 boards use LEDHandlerWS2812.cpp.
+#ifndef LED_WS2812
+
 int brightness = 0;
 int fadeAmount = 5;
 static unsigned long lastToggle = 0;
@@ -311,3 +314,5 @@ void ledTask(void *parameter)
         vTaskDelay(20 / portTICK_PERIOD_MS); // Approximate the delay from the original `pulsateLED()`
     }
 }
+
+#endif // LED_WS2812
